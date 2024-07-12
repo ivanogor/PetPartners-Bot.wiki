@@ -1,54 +1,22 @@
-## Entities Overview
-This section provides an overview of the data entities used in the project, which are essential for storing and managing information related to pet adoptions and daily reports.
+# Добро пожаловать в Wiki проекта "Усыновление животных"
 
-## Message Entity
-The `Message` entity represents messages stored in the database. It maps to the "messages" table and contains information about the text and type of the message.
+Этот проект предназначен для помощи усыновителям животных в приютах путем автоматизации процесса сбора ежедневных отчетов о состоянии животных. Наша цель — обеспечить прозрачность и ответственность в процессе усыновления, а также поддерживать связь между усыновителями и волонтерами приютов.
 
-### Fields
-- **id**
-  - Unique identifier for the message. This field is automatically generated and serves as the primary key in the table.
-- **text**
-  - The content of the message. This field stores the text of the message.
-- **type**
-  - The type of the message. This field stores information about the type of the message, which can be used for various purposes such as filtering or processing messages.
+## Основные разделы Wiki
+- [Установка и настройка](Установка-и-настройка)
+- [Использование](Использование)
+- [Разработка](Разработка)
+- [FAQ](FAQ)
+- [Примеры сообщений бота](Примеры-сообщений-бота)
+- [Модель данных](Модель-данных)
 
-### Example Code
-```java
-package pro.sky.petpartnersbot.entity;
+## Модель данных
+Для понимания структуры данных, используемых в проекте, посетите раздел [Модель данных](Модель-данных), где вы найдете подробное описание сущностей, таких как `Message`, и их полей.
 
-import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+## Как начать
+Для начала работы с проектом, пожалуйста, ознакомьтесь с разделом [Установка и настройка](Установка-и-настройка). Там вы найдете все необходимые инструкции по установке и настройке бота.
 
-/**
- * Entity representing a message in the database.
- * This class maps to the "messages" table in the database and contains information about the text and type of the message.
- */
-@Data
-@Entity
-@Table(name = "messages")
-@NoArgsConstructor
-public class Message {
-    /**
-     * Unique identifier for the message.
-     * This field is automatically generated and is the primary key in the table.
-     */
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
-    private long id;
+## Поддержка и контакты
+Если у вас возникли вопросы или вам нужна помощь, посетите раздел [FAQ](FAQ) или свяжитесь с нами через [контакты](Контакты).
 
-    /**
-     * The content of the message.
-     * This field stores the text of the message.
-     */
-    @Column(name = "text")
-    private String text;
-
-    /**
-     * The type of the message.
-     * This field stores information about the type of the message, which can be used for various purposes such as filtering or processing messages.
-     */
-    @Column(name = "type")
-    private String type;
-}
+Мы надеемся, что эта Wiki поможет вам лучше понять и использовать наш проект. Спасибо за ваш интерес и поддержку!
