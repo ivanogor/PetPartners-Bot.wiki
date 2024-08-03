@@ -187,6 +187,7 @@ public class Message {
   - Идентификатор сущности, к которой относится свойство.
 
 ### Код
+```java
 package pro.sky.petpartnersbot.entity;
 
 import jakarta.persistence.Column;
@@ -255,6 +256,7 @@ public class PropertyDict {
   - Идентификатор приюта.
 
 ### Код
+```java
 package pro.sky.petpartnersbot.entity;
 
 import lombok.AllArgsConstructor;
