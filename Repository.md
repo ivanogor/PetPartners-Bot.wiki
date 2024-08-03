@@ -1,7 +1,3 @@
-# Wiki: Repository Classes for PetPartnersBot
-
-В этом разделе описываются репозитории, используемые в проекте PetPartnersBot. Репозитории предоставляют интерфейсы для работы с сущностями и взаимодействия с базой данных через Spring Data JPA.
-
 ## 1. AnimalShelterPropsRepository
 
 ### Описание
