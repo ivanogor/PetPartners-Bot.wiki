@@ -13,6 +13,7 @@
   - Создает и настраивает экземпляр TelegramBot. Удаляет все команды бота перед возвратом экземпляра.
 
 ### Код
+```java
 package pro.sky.petpartnersbot.configuration;
 
 import com.pengrad.telegrambot.TelegramBot;
@@ -48,7 +49,7 @@ public class TelegramBotConfiguration {
         return bot;
     }
 }
-
+```
 
 ## TelegramBotConsts
 Класс TelegramBotConsts содержит константы, используемые в приложении TelegramBot для идентификации различных сущностей и свойств.
@@ -67,6 +68,7 @@ public class TelegramBotConfiguration {
   - Константа для идентификации свойства "Волонтер приюта".
 
 ### Код
+```java
 package pro.sky.petpartnersbot.configuration;
 
 /**
@@ -93,3 +95,4 @@ public class TelegramBotConsts {
      */
     public static final Long SHELTER_VOLUNTEER = 5L;
 }
+```
