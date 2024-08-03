@@ -1,7 +1,4 @@
-## Обзор
-В этом разделе представлены конфигурационные классы, параметры и используемые константы. Проект PetPartnersBot представляет собой Telegram Bot, предназначенный для взаимодействия с пользователями, приютами и питомцами.
-
-## TelegramBotConfiguration
+## 1.TelegramBotConfiguration
 Класс TelegramBotConfiguration отвечает за настройку и создание экземпляра Telegram Bot. Он использует токен, полученный из свойств приложения, для создания и настройки бота.
 
 ### Поля
@@ -51,7 +48,7 @@ public class TelegramBotConfiguration {
 }
 ```
 
-## TelegramBotConsts
+## 2.TelegramBotConsts
 Класс TelegramBotConsts содержит константы, используемые в приложении TelegramBot для идентификации различных сущностей и свойств.
 
 ### Константы
