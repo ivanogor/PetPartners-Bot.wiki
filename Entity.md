@@ -229,3 +229,72 @@ public class PropertyDict {
     private Long entityId;
 }
 ```
+
+## 4. User
+
+### Описание
+Сущность User представляет пользователя в базе данных. Этот класс отображает таблицу users в базе данных и содержит информацию о пользователе, включая его идентификатор чата, имя пользователя, контактные данные, дату усыновления питомца и другие атрибуты.
+
+### Поля
+- **chatId**
+  - Идентификатор чата пользователя. Является первичным ключом.
+
+- **name**
+  - Имя пользователя.
+
+- **contacts**
+  - Контактные данные пользователя.
+
+- **adoptionDate**
+  - Дата усыновления питомца.
+
+- **entityId**
+  - Идентификатор сущности, к которой относится свойство.
+
+- **shlId**
+  - Идентификатор приюта.
+
+### Код
+package pro.sky.petpartnersbot.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import jakarta.persistence.*;
+
+import java.time.LocalDateTime;
+
+/**
+ * Сущность, представляющая пользователя в базе данных.
+ * Этот класс отображает таблицу "users" в базе данных и содержит информацию о пользователе,
+ * включая его идентификатор чата, имя пользователя, контактные данные, дату усыновления питомца и другие атрибуты.
+ */
+@Entity
+@Data
+@Table(name = "users")
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class User {
+    @Id
+    @Column(name = "chat_id")
+    private Long chatId;
+
+    @Column(name = "user_name")
+    private String userName;
+
+    @Column(name = "contacts")
+    private String contacts;
+
+    @Column(name = "adoption_date")
+    private LocalDateTime adoptionDate;
+
+    @Column(name = "entity_id")
+    private Long entityId;
+
+    @Column(name = "shl_id")
+    private Long shlId;
+}
+```
