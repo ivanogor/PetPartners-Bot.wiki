@@ -1,1 +1,171 @@
-фыв
+\# Wiki: Entity Classes for PetPartnersBot
+
+В этом разделе описываются сущности, используемые в проекте PetPartnersBot\. Каждая сущность представляет собой таблицу в базе данных и содержит соответствующие поля и аннотации для работы с JPA \(Java Persistence API\)\.
+
+\#\# 1\. AnimalShelter
+
+\#\#\# Описание
+Сущность `AnimalShelter` представляет приют для животных\. Этот класс отображается на таблицу `animal_shelters` в базе данных\.
+
+\#\#\# Поля
+\- \*\*shelterId\*\* \(Long\)
+  \- Уникальный идентификатор приюта\. Является первичным ключом\.
+  
+\- \*\*name\*\* \(String\)
+  \- Название приюта\.
+  
+\- \*\*timeStamp\*\* \(LocalDateTime\)
+  \- Время создания или последнего обновления записи\.
+
+\#\#\# Код
+```java
+package pro.sky.petpartnersbot.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+/**
+ * Сущность, представляющая приют для животных. Этот класс отображается на таблицу "animal_shelters" в базе данных.
+ */
+@Entity
+@Data
+@Table(name = "animal_shelters")
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class AnimalShelter {
+    @Id
+    @Column(name = "shelter_id")
+    private Long shelterId;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "time_stamp")
+    private LocalDateTime timeStamp;
+}
+```
+
+\#\# 2\. AnimalShelterProps
+
+\#\#\# Описание
+Сущность `AnimalShelterProps` представляет свойства приютов для животных\. Этот класс отображается на таблицу `animal_shelters_props` в базе данных\.
+
+\#\#\# Поля
+\- \*\*animalSheltersPropsId\*\* \(Long\)
+  \- Уникальный идентификатор свойства приюта\. Является первичным ключом и генерируется автоматически\.
+
+\- \*\*propId\*\* \(Long\)
+  \- Идентификатор свойства\.
+
+\- \*\*propVal\*\* \(String\)
+  \- Значение свойства\.
+
+\- \*\*chatId\*\* \(Long\)
+  \- Идентификатор чата, связанного с питомником\.
+
+\- \*\*dateFrom\*\* \(LocalDateTime\)
+  \- Дата начала действия свойства\. По умолчанию устанавливается на текущее время\.
+
+\- \*\*dateTo\*\* \(LocalDateTime\)
+  \- Дата окончания действия свойства\.
+
+\#\#\# Код
+```java
+package pro.sky.petpartnersbot.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+/**
+ * Сущность, представляющая свойства приютов для животных. Этот класс отображается на таблицу "animal_shelters_props" в базе данных.
+ */
+@Entity
+@Data
+@Table(name = "animal_shelters_props")
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class AnimalShelterProps {
+    @Id
+    @SequenceGenerator(name = "animal_shelters_props_seq", sequenceName = "animal_shelters_props_seq", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "animal_shelters_props_seq")
+    @Column(name = "animal_shelters_props_id")
+    private Long animalSheltersPropsId;
+
+    @Column(name = "prop_id")
+    private Long propId;
+
+    @Column(name = "prop_val")
+    private String propVal;
+
+    /**
+     * ФК на питомники
+     */
+    @Column(name = "chat_id")
+    private Long chatId;
+
+    @Column(name = "date_from")
+    @Builder.Default
+    private LocalDateTime dateFrom = LocalDateTime.now();
+
+    @Column(name = "date_to")
+    private LocalDateTime dateTo;
+}
+```
+
+\#\# 3\. Message
+
+\#\#\# Описание
+Сущность `Message` представляет сообщение в базе данных\. Этот класс отображает таблицу `messages` в базе данных и содержит информацию о тексте и типе сообщения\.
+
+\#\#\# Поля
+\- \*\*type\*\* \(String\)
+  \- Тип сообщения\. Является первичным ключом\.
+
+\- \*\*text\*\* \(String\)
+  \- Текст сообщения\.
+
+\#\#\# Код
+```java
+package pro.sky.petpartnersbot.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * Сущность, представляющая сообщение в базе данных.
+ * Этот класс отображает таблицу "messages" в базе
+данных и содержит информацию о тексте и типе сообщения.
+ */
+@Data
+@Entity
+@Table(name = "messages")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Message {
+    @Id
+    @Column(name = "type")
+    private String type;
+
+    @Column(name = "text")
+    private String text;
+}
+```
