@@ -45,3 +45,26 @@ public interface AnimalShelterPropsRepository extends JpaRepository<AnimalShelte
     AnimalShelterProps getUserProp(Long prop_id, Long shelter_id);
 }
 ```
+
+## 2. AnimalShelterRepository
+
+### Описание
+AnimalShelterRepository — это интерфейс репозитория, предназначенный для работы с сущностью AnimalShelter. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) без необходимости их явного определения.
+
+### Основные функции
+- **Наследование методов CRUD**: Благодаря расширению JpaRepository, репозиторий автоматически предоставляет множество методов для работы с сущностями, таких как save(), findById(), delete(), и другие.
+
+
+### Код
+```java
+package pro.sky.petpartnersbot.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import pro.sky.petpartnersbot.entity.AnimalShelter;
+
+/**
+ * Репозиторий для работы с приютами для животных.
+ */
+public interface AnimalShelterRepository extends JpaRepository<AnimalShelter, String> {
+}
+```
