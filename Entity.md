@@ -164,3 +164,68 @@ public class Message {
     private String text;
 }
 ```
+
+## 4. PropertyDict
+
+### Описание
+Сущность PropertyDict представляет словарь свойств в базе данных. Этот класс отображает таблицу property_dict в базе данных и содержит информацию о различных свойствах, включая идентификатор свойства, имя, даты начала и окончания, а также идентификатор сущности.
+
+### Поля
+- **propId**
+  - Идентификатор свойства. Является первичным ключом.
+
+- **name**
+  - Название свойства.
+
+- **dateFrom**
+  - Дата начала действия свойства.
+
+- **dateTo**
+  - Дата окончания действия свойства.
+
+- **entityId**
+  - Идентификатор сущности, к которой относится свойство.
+
+### Код
+package pro.sky.petpartnersbot.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+/**
+ * Сущность, представляющая словарь свойств.
+ * Эта сущность используется для хранения информации о различных свойствах в базе данных.
+ */
+@Entity
+@Data
+@Table(name = "property_dict")
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class PropertyDict {
+
+    @Id
+    @Column(name = "prop_id")
+    private Long propId;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "date_from")
+    private LocalDateTime dateFrom;
+
+    @Column(name = "date_to")
+    private LocalDateTime dateTo;
+
+    @Column(name = "entity_id")
+    private Long entityId;
+}
+```
