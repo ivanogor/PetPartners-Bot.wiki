@@ -1,8 +1,8 @@
 ## Обзор
-В этом разделе представлены конфигурационные классы, параметры, и используемые константы. Проект PetPartnersBot представляет собой Telegram Bot, предназначенный для взаимодействия с пользователями, приютами и питомцами.
+В этом разделе представлены конфигурационные классы, параметры и используемые константы. Проект PetPartnersBot представляет собой Telegram Bot, предназначенный для взаимодействия с пользователями, приютами и питомцами.
 
 ## TelegramBotConfiguration
-Класс `TelegramBotConfiguration` отвечает за настройку и создание экземпляра Telegram Bot. Он использует токен, полученный из свойств приложения, для создания и настройки бота.
+Класс TelegramBotConfiguration отвечает за настройку и создание экземпляра Telegram Bot. Он использует токен, полученный из свойств приложения, для создания и настройки бота.
 
 ### Поля
 - **token**
@@ -13,7 +13,6 @@
   - Создает и настраивает экземпляр TelegramBot. Удаляет все команды бота перед возвратом экземпляра.
 
 ### Код
-```java
 package pro.sky.petpartnersbot.configuration;
 
 import com.pengrad.telegrambot.TelegramBot;
@@ -49,26 +48,25 @@ public class TelegramBotConfiguration {
         return bot;
     }
 }
-```
+
 
 ## TelegramBotConsts
 Класс TelegramBotConsts содержит константы, используемые в приложении TelegramBot для идентификации различных сущностей и свойств.
 
 ### Константы
--**shelt** 
+- **SHELTER** 
   - Константа для идентификации сущности "Приют".
 
--**user**
+- **USER**
   - Константа для идентификации сущности "Пользователь".
 
--**pet**
+- **PET**
   - Константа для идентификации сущности "Питомец".
 
--**shltVol**
+- **SHELTER_VOLUNTEER**
   - Константа для идентификации свойства "Волонтер приюта".
 
 ### Код
-```java
 package pro.sky.petpartnersbot.configuration;
 
 /**
@@ -78,21 +76,20 @@ public class TelegramBotConsts {
     /**
      * Константа для идентификации сущности "Приют".
      */
-    public static final Long shelt = 1L;
+    public static final Long SHELTER = 1L;
 
     /**
      * Константа для идентификации сущности "Пользователь".
      */
-    public static final Long user = 2L;
+    public static final Long USER = 2L;
 
     /**
      * Константа для идентификации сущности "Питомец".
      */
-    public static final Long pet = 3L;
+    public static final Long PET = 3L;
 
     /**
      * Константа для идентификации свойства "Волонтер приюта".
      */
-    public static final Long shltVol = 5L;
+    public static final Long SHELTER_VOLUNTEER = 5L;
 }
-```
