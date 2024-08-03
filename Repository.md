@@ -90,3 +90,79 @@ import pro.sky.petpartnersbot.entity.Message;
 public interface MessageRepository extends JpaRepository<Message, String> {
 }
 ```
+
+## 4. PropertyDictRepository
+
+### Описание
+PropertyDictRepository — это интерфейс репозитория, предназначенный для работы с сущностью PropertyDict. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) и определять собственные запросы с помощью аннотаций.
+
+### Основные функции
+- **Наследование методов CRUD**: Благодаря расширению JpaRepository, репозиторий автоматически предоставляет множество методов для работы с сущностями, таких как save(), findById(), delete(), и другие.
+  
+- **Пользовательский запрос**: Репозиторий содержит несколько пользовательских методов для выполнения специфических запросов к базе данных.
+
+### Поля и методы
+- **Метод getByEntityId**
+  - **Описание**: Получает список свойств по идентификатору сущности.
+  - **Параметры**:
+    - Long id: Идентификатор сущности.
+  - **Возвращаемое значение**: Возвращает список объектов PropertyDict, соответствующих заданным параметрам.
+  - **Запрос**: Используется аннотация @Query для выполнения SQL-запроса к таблице property_dict с условиями по идентификатору сущности и датам действия.
+
+- **Метод getByNameAndEntityId**
+  - **Описание**: Получает свойство по имени и идентификатору сущности.
+  - **Параметры**:
+    - String name: Имя свойства.
+    - Long id: Идентификатор сущности.
+  - **Возвращаемое значение**:Возвращает объект PropertyDict, соответствующий заданным параметрам.
+  - **Запрос**: Используется аннотация @Query для выполнения SQL-запроса к таблице property_dict с условиями по имени, идентификатору сущности и датам действия.
+
+- **Метод getChatIdFilled**
+  - **Описание**: Получает список свойств по идентификатору сущности и идентификатору чата, исключая свойства с определенным prop_id.
+  - **Параметры**:
+    - Long entity_id: Идентификатор сущности.
+    - Long chat_id: Идентификатор чата.
+  - **Возвращаемое значение**: Возвращает список объектов PropertyDict, соответствующих заданным параметрам.
+  - **Запрос**: Используется аннотация @Query для выполнения SQL-запроса к таблице property_dict с условиями по идентификатору сущности, идентификатору чата, исключению определенного prop_id и датам действия.
+
+### Код
+```java
+package pro.sky.petpartnersbot.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import pro.sky.petpartnersbot.entity.PropertyDict;
+
+import java.util.List;
+
+public interface PropertyDictRepository extends JpaRepository<PropertyDict, Long> {
+    @Query(value = "select * " +
+            "from property_dict pd " +
+            "where pd.entity_id = ?1 " +
+            "and pd.date_from <= CURRENT_TIMESTAMP " +
+            "and COALESCE(pd.date_to, CURRENT_DATE + 1) > CURRENT_TIMESTAMP", nativeQuery = true)
+    List<PropertyDict> getByEntityId(Long id);
+
+    @Query(value = "select * " +
+            "from property_dict pd " +
+            "where pd.name = ?1 " +
+            "and pd.entity_id = ?2 " +
+            "and pd.date_from <= CURRENT_TIMESTAMP " +
+            "and COALESCE(pd.date_to, CURRENT_DATE + 1) > CURRENT_TIMESTAMP", nativeQuery = true)
+    PropertyDict getByNameAndEntityId(String name, Long id);
+
+    @Query(value = "select * " +
+            "from property_dict pd " +
+            "where pd.entity_id = ?1 " +
+            "and pd.prop_id <> 5 " +
+            "and pd.date_from <= CURRENT_TIMESTAMP " +
+            "and COALESCE(pd.date_to, CURRENT_DATE + 1) > CURRENT_TIMESTAMP " +
+            "and exists(select 1 " +
+            "from animal_shelters_props asp " +
+            "where asp.chat_id = ?2 " +
+            "and asp.prop_id = pd.prop_id " +
+            "and asp.date_from <= CURRENT_TIMESTAMP " +
+            "and COALESCE(asp.date_to, CURRENT_DATE + 1) > CURRENT_TIMESTAMP)", nativeQuery = true)
+    List<PropertyDict> getChatIdFilled(Long entity_id, Long chat_id);
+}
+```
