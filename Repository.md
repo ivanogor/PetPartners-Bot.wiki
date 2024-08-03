@@ -68,3 +68,25 @@ import pro.sky.petpartnersbot.entity.AnimalShelter;
 public interface AnimalShelterRepository extends JpaRepository<AnimalShelter, String> {
 }
 ```
+
+## 3. MessageRepository
+
+### Описание
+MessageRepository — это интерфейс репозитория, предназначенный для работы с сущностью Message. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) без необходимости их явного определения.
+
+### Основные функции
+- **Наследование методов CRUD**: Благодаря расширению JpaRepository, репозиторий автоматически предоставляет множество методов для работы с сущностями, таких как save(), findById(), delete(), и другие.
+
+### Код
+```java
+package pro.sky.petpartnersbot.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import pro.sky.petpartnersbot.entity.Message;
+
+/**
+ * Репозиторий для работы с сообщениями.
+ */
+public interface MessageRepository extends JpaRepository<Message, String> {
+}
+```
