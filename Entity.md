@@ -300,3 +300,50 @@ public class User {
     private Long shlId;
 }
 ```
+
+## 5. UserPos
+
+### Описание
+Сущность UserPos представляет текущую и предыдущую позиции пользователя в базе данных. Этот класс отображает таблицу user_pos в базе данных и содержит информацию о текущей и предыдущей позициях пользователя, а также его идентификатор чата.
+
+### Поля
+- **chatId**
+  - Идентификатор чата пользователя. Является первичным ключом.
+
+- **pos**
+  - Текущая позиция пользователя.
+
+- **prevPos**
+  - Предыдущая позиция пользователя.
+
+### Код
+```java
+package pro.sky.petpartnersbot.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Data
+@Table(name = "user_pos")
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class UserPos {
+    @Id
+    @Column(name = "chat_id")
+    private Long chatId;
+
+    @Column(name = "pos")
+    private String pos;
+
+    @Column(name = "prev_pos")
+    private String prevPos;
+}
+```
