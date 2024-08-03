@@ -554,3 +554,154 @@ public class HandleMessageServiceImpl implements HandleMessageService {
     }
 }
 ```
+
+# 3. MessageServiceImpl
+
+## Описание
+Этот сервисный класс отвечает за работу с сообщениями. Он предоставляет метод для поиска сообщений по их типу.
+
+## Аннотация
+
+- **Аннотация @Service**: Указывает, что данный класс является сервисом в слое бизнес-логики приложения.
+- **Аннотация @RequiredArgsConstructor**: Генерирует конструктор с аргументами для всех финальных полей класса, что позволяет использовать внедрение зависимостей.
+
+## Зависимости
+
+- **Logger**: Используется для логирования действий в классе.
+- **MessageRepository**: Репозиторий, который обеспечивает взаимодействие с базой данных для объектов типа Message.
+
+## Методы
+
+### 1. findById
+
+- **Описание**: Находит сообщение по его типу.
+- **Параметры**:
+  - String type: Тип сообщения.
+- **Возвращаемое значение**: Возвращает объект Message, соответствующий заданному типу.
+- **Исключения**: Выбрасывает RuntimeException, если сообщение с заданным типом не найдено.
+
+### 2. addShelterProp
+
+- **Описание**: Добавляет новое свойство приюта для животных в базу данных.
+- **Параметры**:
+  - AnimalShelterProps animalShelterProps: Объект, который нужно добавить.
+- **Возвращаемое значение**: Метод не возвращает значение (void).
+
+## Код
+```java
+package pro.sky.petpartnersbot.service.impl;
+
+import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import pro.sky.petpartnersbot.entity.Message;
+import pro.sky.petpartnersbot.repository.MessageRepository;
+import pro.sky.petpartnersbot.service.MessageService;
+
+/**
+ * Сервис для работы с сообщениями.
+ * Этот класс отвечает за поиск сообщений по их типу.
+ */
+@Service
+@RequiredArgsConstructor
+public class MessageServiceImpl implements MessageService {
+    private final Logger logger = LoggerFactory.getLogger(MessageServiceImpl.class);
+    private final MessageRepository repository;
+
+    /**
+     * Находит сообщение по его типу.
+     *
+     * @param type Тип сообщения.
+     * @return Объект Message, соответствующий заданному типу.
+     * @throws RuntimeException если сообщение с заданным типом не найдено.
+     */
+    @Override
+    public Message findById(String type) {
+        logger.info("Was invoked find Message by Type method");
+        return repository.findById(type).orElseThrow();
+    }
+}
+```
+
+# 5. UserPosServiceImpl
+
+## Описание
+Этот сервисный класс отвечает за работу со свойствами словаря. Он предоставляет методы для поиска свойств словаря по различным критериям.
+
+## Аннотация
+
+- **Аннотация @Service**: Указывает, что данный класс является сервисом в слое бизнес-логики приложения.
+- **Аннотация @RequiredArgsConstructor**: Генерирует конструктор с аргументами для всех финальных полей класса, что позволяет использовать внедрение зависимостей.
+
+## Зависимости
+
+- **Logger**: Используется для логирования действий в классе.
+- **UserPosRepository**: Репозиторий, который обеспечивает взаимодействие с базой данных для объектов типа UserPos.
+
+## Методы
+
+### 1. findByChatId
+
+- **Описание**: Находит позицию пользователя по идентификатору чата.
+- **Параметры**:
+  - Long chatId: Идентификатор чата.
+- **Возвращаемое значение**: Возвращает объект UserPos, соответствующий заданному идентификатору чата.
+
+### 2. saveUserPos
+
+- **Описание**: Сохраняет позицию пользователя.
+- **Параметры**:
+  - UserPos userPos: Объект UserPos, который нужно сохранить.
+- **Возвращаемое значение**: Метод не возвращает значение (void).
+
+### 3. findFilledByChatIdAndEntityId
+
+- **Описание**: Находит список заполненных свойств словаря по идентификатору сущности и идентификатору чата.
+- **Параметры**:
+  - Long entity_id: Идентификатор сущности.
+  - Long chat_id: Идентификатор чата.
+- **Возвращаемое значение**: Возвращает список объектов PropertyDict, соответствующих заданным идентификаторам сущности и чата.
+
+## Код
+```java
+package pro.sky.petpartnersbot.service.impl;
+
+import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import pro.sky.petpartnersbot.entity.UserPos;
+import pro.sky.petpartnersbot.repository.UserPosRepository;
+import pro.sky.petpartnersbot.service.UserPosService;
+
+/**
+ * Сервис для работы с позициями пользователей.
+ * Этот класс отвечает за поиск и сохранение позиций пользователей.
+ */
+@Service
+@RequiredArgsConstructor
+public class UserPosServiceImpl implements UserPosService {
+    private final Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
+    private final UserPosRepository repository;
+
+    /**
+     * Находит позицию пользователя по идентификатору чата.
+     *
+     * @param chatId Идентификатор чата.
+     * @return Объект UserPos, соответствующий заданному идентификатору чата.
+     */
+    public UserPos findByChatId(Long chatId) {
+        return repository.findByChatId(chatId);
+    }
+
+    /**
+     * Сохраняет позицию пользователя.
+     *
+     * @param userPos Объект UserPos, который нужно сохранить.
+     */
+    public void saveUserPos(UserPos userPos) {
+        repository.save(userPos);
+    }
+}
+```
