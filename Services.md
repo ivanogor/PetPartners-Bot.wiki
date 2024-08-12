@@ -1433,7 +1433,7 @@ public class MessageServiceImpl implements MessageService {
 }
 ```
 
-# 3. PetServiceImpl
+# 4. PetServiceImpl
 
 ## Описание
 Этот сервисный класс отвечает за работу с сущностями Pet. Он предоставляет методы для получения, добавления и поиска питомцев.
@@ -1517,6 +1517,333 @@ public class PetServiceImpl implements PetService {
     public Pet findPetByPetId(Long petId){
         logger.info("Was invoked findPetByPetId method");
         return repository.findByPetId(petId);
+    }
+}
+```
+
+# 5. PetTypeDictServiceImpl
+
+## Описание
+Этот сервисный класс отвечает за работу с типами питомцев. Он предоставляет методы для получения всех активных типов питомцев, а также для поиска типа питомца по его идентификатору или названию.
+
+## Аннотация
+
+- **Аннотация @Service**: Указывает, что данный класс является сервисом в слое бизнес-логики приложения.
+- **Аннотация @RequiredArgsConstructor**: Генерирует конструктор с аргументами для всех финальных полей класса, что позволяет использовать внедрение зависимостей.
+
+## Зависимости
+
+- **Logger**: Используется для логирования действий в классе.
+- **PetTypeDictRepository**: Репозиторий, который обеспечивает взаимодействие с базой данных для объектов типа PetTypeDict.
+
+## Методы
+
+### 1. getAllActiveTypes
+
+- **Описание**: Получает все активные типы питомцев.
+- **Параметры**: Нет.
+- **Возвращаемое значение**: Возвращает список объектов PetTypeDict, представляющих активные типы питомцев.
+
+### 2. getTypeById
+
+- **Описание**: Находит тип питомца по заданному идентификатору.
+- **Параметры**:
+  - Long petTypeId: Идентификатор типа питомца.
+- **Возвращаемое значение**: Возвращает объект PetTypeDict, соответствующий заданному идентификатору типа питомца.
+
+### 3. getTypeByName
+
+- **Описание**: Находит тип питомца по заданному названию.
+- **Параметры**:
+  - String name: Название типа питомца.
+- **Возвращаемое значение**: Возвращает объект PetTypeDict, соответствующий заданному названию типа питомца.
+
+## Код
+```java
+package pro.sky.petpartnersbot.service.impl;
+
+import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import pro.sky.petpartnersbot.entity.PetTypeDict;
+import pro.sky.petpartnersbot.repository.PetTypeDictRepository;
+import pro.sky.petpartnersbot.service.PetTypeDictService;
+
+import java.util.List;
+
+/**
+ * Сервис для работы с типами питомцев.
+ */
+@Service
+@RequiredArgsConstructor
+public class PetTypeDictServiceImpl implements PetTypeDictService {
+    private final Logger logger = LoggerFactory.getLogger(PetTypeDictServiceImpl.class);
+    private final PetTypeDictRepository repository;
+
+    @Override
+    public List<PetTypeDict> getAllActiveTypes(){
+        logger.info("Was invoked getAllActiveTypes method");
+        return repository.getAllActivePetTypes();
+    }
+
+    @Override
+    public PetTypeDict getTypeById(Long petTypeId){
+        logger.info("Was invoked getTypeById method");
+        return repository.findByPetTypeId(petTypeId);
+    }
+
+    @Override
+    public PetTypeDict getTypeByName(String name){
+        logger.info("Was invoked getTypeByName method");
+        return repository.getTypeByName(name);
+    }
+}
+```
+
+# 5. PhotoServiceImpl
+
+## Описание
+Этот сервисный класс отвечает за работу с фотографиями питомцев и чатов. Он предоставляет методы для поиска фотографий по идентификатору питомца или чата, а также для загрузки новых фотографий.
+
+## Аннотация
+
+- **Аннотация @Service**: Указывает, что данный класс является сервисом в слое бизнес-логики приложения.
+- **Аннотация @RequiredArgsConstructor**: Генерирует конструктор с аргументами для всех финальных полей класса, что позволяет использовать внедрение зависимостей.
+
+## Зависимости
+
+- **Logger**: Используется для логирования действий в классе.
+- **PhotoRepository**: Репозиторий, который обеспечивает взаимодействие с базой данных для объектов типа Photo.
+
+## Методы
+
+### 1. findPhotoByPetId
+
+- **Описание**: Находит фотографию по заданному идентификатору питомца.
+- **Параметры**: 
+  - long petId: Идентификатор питомца.
+- **Возвращаемое значение**: Возвращает объект Photo, соответствующий заданному идентификатору питомца.
+
+### 2. findPhotoByChatId
+
+- **Описание**: Находит фотографию по заданному идентификатору чата.
+- **Параметры**:
+  - long chatId: Идентификатор чата.
+- **Возвращаемое значение**: Возвращает объект Photo, соответствующий заданному идентификатору чата.
+
+### 3. uploadPhoto
+
+- **Описание**: Загружает новую фотографию для питомца или чата.
+- **Параметры**:
+  - Long petId: Идентификатор питомца.
+  - Long chatId: Идентификатор чата.
+  - File photoFile: Файл фотографии.
+  - String token: Токен для доступа к API Telegram.
+- **Возвращаемое значение**: Возвращает объект PetTypeDict, соответствующий заданному названию типа питомца.
+- **Исключения**: Может выбрасывать исключение IOException.
+
+## Код
+```java
+package pro.sky.petpartnersbot.service.impl;
+
+import com.pengrad.telegrambot.model.File;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.apache.tomcat.util.http.fileupload.disk.DiskFileItem;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import pro.sky.petpartnersbot.entity.Photo;
+import pro.sky.petpartnersbot.repository.PhotoRepository;
+import pro.sky.petpartnersbot.service.PhotoService;
+
+import java.io.*;
+import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+
+import static pro.sky.petpartnersbot.service.utils.MimeTypeByExtention.getMimeType;
+
+/**
+ * Сервис для работы с фотографиями питомцев и чатов.
+ */
+@Service
+@RequiredArgsConstructor
+public class PhotoServiceImpl implements PhotoService {
+    private final Logger logger = LoggerFactory.getLogger(PhotoServiceImpl.class);
+    private final PhotoRepository repository;
+
+    @Override
+    @Transactional
+    public Photo findPhotoByPetId (long petId) {
+        logger.info("Was invoked findPhotoByPetId method");
+        return repository.findByPetId(petId);
+    }
+
+    @Override
+    @Transactional
+    public Photo findPhotoByChatId (long chatId) {
+        logger.info("Was invoked findPhotoByChatId method");
+        return repository.findByChatId(chatId);
+    }
+
+    @Override
+    @Transactional
+    public void uploadPhoto(Long petId,Long chatId, File photoFile, String token) throws IOException {
+        Photo photo;
+        logger.info("Was invoked uploadPhoto method");
+        DiskFileItem fileItem;
+        String fileUrl = String.format("https://api.telegram.org/file/bot%s/%s", token, photoFile.filePath());
+        try (InputStream in = new URL(fileUrl).openStream()) {
+            String prefix = photoFile.filePath().substring(photoFile.filePath().lastIndexOf("/")+1,photoFile.filePath().lastIndexOf(".")) ;
+            String suffix = photoFile.filePath().substring(photoFile.filePath().lastIndexOf(".")+1) ;
+            Path tempFile = Files.createTempFile(prefix, suffix);
+            Files.copy(in, tempFile, StandardCopyOption.REPLACE_EXISTING);
+            String mimeType = getMimeType(suffix);
+            if (mimeType == null){
+                mimeType = "application/octet-stream";
+            }
+            fileItem = new DiskFileItem(tempFile.toFile().getName(), mimeType, true, tempFile.toFile().getName(), (int)tempFile.toFile().length(), tempFile.getParent().toFile());
+            fileItem.getOutputStream().write(Files.readAllBytes(tempFile));
+
+            if (petId!=null){
+                photo = findPhotoByPetId(petId);
+                if (photo==null) {
+                    photo = Photo.builder()
+                            .data(fileItem.get())
+                            .fileSize(fileItem.getSize())
+                            .mediaType(fileItem.getContentType())
+                            .filePath(photoFile.filePath())
+                            .petId(petId)
+                            .build();
+                }else {
+                    photo.setData(fileItem.get());
+                    photo.setFileSize(fileItem.getSize());
+                    photo.setFilePath(photoFile.filePath());
+                    photo.setMediaType(fileItem.getContentType());
+                }
+            }else{
+                photo = findPhotoByChatId(chatId);
+                if (photo==null) {
+                photo = Photo.builder()
+                        .data(fileItem.get())
+                        .fileSize(fileItem.getSize())
+                        .mediaType(fileItem.getContentType())
+                        .filePath(photoFile.filePath())
+                        .chatId(chatId)
+                        .build();
+                }else {
+                    photo.setData(fileItem.get());
+                    photo.setFilePath(photoFile.filePath());
+                    photo.setFileSize(fileItem.getSize());
+                    photo.setMediaType(fileItem.getContentType());
+                }
+            }
+            repository.save(photo);
+        } catch (Exception e) {
+            logger.error("Exception occurred: {}, Request Details: petId = {} chatId = {} err: {}",
+                    "uploadPhoto",petId,chatId,e.getMessage());
+        }
+    }
+}
+```
+
+# 6. PropertyDictServiceImpl
+
+## Описание
+Этот сервисный класс отвечает за работу со свойствами словаря. Он предоставляет методы для поиска свойств словаря по различным критериям, таким как идентификатор сущности, имя и идентификатор сущности, заполненные свойства по идентификатору чата и сущности, а также заполненные свойства по идентификатору сущности и питомца.
+
+## Аннотация
+
+- **Аннотация @Service**: Указывает, что данный класс является сервисом в слое бизнес-логики приложения.
+- **Аннотация @RequiredArgsConstructor**: Генерирует конструктор с аргументами для всех финальных полей класса, что позволяет использовать внедрение зависимостей.
+
+## Зависимости
+
+- **Logger**: Используется для логирования действий в классе.
+- **PropertyDictRepository**: Репозиторий, который обеспечивает взаимодействие с базой данных для объектов типа PropertyDict.
+
+## Методы
+
+### 1. findByEntity
+
+- **Описание**: Находит свойства словаря по заданному идентификатору сущности.
+- **Параметры**: 
+  - Long id: Идентификатор сущности.
+- **Возвращаемое значение**: Возвращает список объектов PropertyDict, соответствующих заданному идентификатору сущности.
+
+### 2. findByNameAndEntity
+
+- **Описание**: Находит свойство словаря по заданному имени и идентификатору сущности.
+- **Параметры**:
+  - String name: Имя свойства.
+  - Long id: Идентификатор сущности.
+- **Возвращаемое значение**: Возвращает объект PropertyDict, соответствующий заданному имени и идентификатору сущности.
+
+### 3. findFilledByChatIdAndEntityId
+
+- **Описание**: Находит заполненные свойства словаря по заданным идентификаторам сущности и чата.
+- **Параметры**:
+  - Long entityId: Идентификатор сущности.
+  - Long chatId: Идентификатор чата.
+- **Возвращаемое значение**: Возвращает список объектов PropertyDict, соответствующих заданным идентификаторам сущности и чата.
+
+### 4. findFilledByEntityIdAndPetId
+
+- **Описание**: Находит заполненные свойства словаря по заданным идентификаторам сущности и питомца.
+- **Параметры**:
+  - Long entityId: Идентификатор сущности.
+  - Long petId: Идентификатор питомца.
+- **Возвращаемое значение**: Возвращает список объектов PropertyDict, соответствующих заданным идентификаторам сущности и питомца.
+
+## Код
+```java
+package pro.sky.petpartnersbot.service.impl;
+
+import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import pro.sky.petpartnersbot.entity.PropertyDict;
+import pro.sky.petpartnersbot.repository.PropertyDictRepository;
+import pro.sky.petpartnersbot.service.PropertyDictService;
+
+import java.util.List;
+
+/**
+ * Сервис для работы со свойствами словаря.
+ * Этот класс отвечает за поиск свойств словаря по различным критериям.
+ */
+@Service
+@RequiredArgsConstructor
+public class PropertyDictServiceImpl implements PropertyDictService {
+    private final Logger logger = LoggerFactory.getLogger(PropertyDictServiceImpl.class);
+    private final PropertyDictRepository repository;
+
+    @Override
+    public List<PropertyDict> findByEntity(Long id) {
+        logger.info("Was invoked findByEntity method");
+        return repository.getByEntityId(id);
+    }
+
+    @Override
+    public PropertyDict findByNameAndEntity(String name, Long id) {
+        logger.info("Was invoked findByNameAndEntity method");
+        return repository.getByNameAndEntityId(name, id);
+    }
+
+    @Override
+    public List<PropertyDict> findFilledByChatIdAndEntityId(Long entityId, Long chatId) {
+        logger.info("Was invoked findFilledByChatIdAndEntityId method");
+        return repository.getChatIdFilled(entityId, chatId);
+    }
+
+    @Override
+    public List<PropertyDict> findFilledByEntityIdAndPetId(Long entityId, Long petId) {
+        logger.info("Was invoked findFilledByEntityIdAndPetId method");
+        return repository.getFilledByEntityIdAndPetId(entityId, petId);
     }
 }
 ```
