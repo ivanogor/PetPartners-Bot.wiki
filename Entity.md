@@ -194,7 +194,151 @@ public class Pet {
 }
 ```
 
-## 4. PropertyDict
+## 4. PetTypeDict
+
+### Описание
+Сущность PetTypeDict представляет словарь типов животных. Этот класс отображается на таблицу pet_type_dict в базе данных.
+
+### Поля
+- **petTypeId**
+  - Уникальный идентификатор типа животного. Является первичным ключом.
+
+- **name**
+  - Название типа животного.
+
+- **dateFrom**
+  - Дата и время, с которого тип животного стал активным.
+
+- **dateTo**
+  - Дата и время, когда тип животного стал неактивным.
+
+### Код
+```java
+package pro.sky.petpartnersbot.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+/**
+ * Сущность, представляющая словарь типов животных. Этот класс отображается на таблицу "pet_type_dict" в базе данных.
+ */
+@Entity
+@Data
+@Table(name = "pet_type_dict")
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class PetTypeDict {
+    /**
+     * Уникальный идентификатор типа животного.
+     */
+    @Id
+    @Column(name = "pet_type_id")
+    private Long petTypeId;
+
+    /**
+     * Название типа животного.
+     */
+    @Column(name = "name")
+    private String name;
+
+    /**
+     * Дата и время, с которого тип животного стал активным.
+     */
+    @Column(name = "date_from")
+    private LocalDateTime dateFrom;
+
+    /**
+     * Дата и время, когда тип животного стал неактивным.
+     */
+    @Column(name = "date_to")
+    private LocalDateTime dateTo;
+}
+```
+
+## 5. Photo
+
+### Описание
+Сущность Photo представляет фотографию, связанную с животным. Этот класс отображается на таблицу photos в базе данных.
+
+### Поля
+- **photoId**
+  - Уникальный идентификатор фотографии. Является первичным ключом и генерируется автоматически.
+
+- **data**
+  - Байтовые данные фотографии.
+
+- **filePath**
+  - Путь к файлу фотографии.
+
+- **fileSize**
+  - Размер файла фотографии.
+
+- **mediaType**
+  - Тип медиа.
+
+- **petId**
+  - Идентификатор животного, с которым связана фотография.
+
+- **chatId**
+  - Идентификатор чата, связанного с фотографией.
+
+### Код
+```java
+package pro.sky.petpartnersbot.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * Сущность, представляющая фотографию, связанную с животным. Этот класс отображается на таблицу "photos" в базе данных.
+ */
+@Entity
+@Data
+@Table(name = "photos")
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class Photo {
+    @Id
+    @SequenceGenerator(name = "photo_seq", sequenceName = "photo_seq", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "photo_seq")
+    @Column(name = "photo_id")
+    Long photoId;
+
+    @Lob
+    @Column(name = "data")
+    byte[] data;
+
+    @Column(name = "file_path")
+    String filePath;
+
+    @Column(name = "file_size")
+    long fileSize;
+
+    @Column(name = "media_type")
+    String mediaType;
+
+    @Column(name = "pet_id")
+    Long petId;
+
+    @Column(name = "chat_id")
+    Long chatId;
+}
+```
+
+## 6. PropertyDict
 
 ### Описание
 Сущность PropertyDict представляет словарь свойств в базе данных. Этот класс отображает таблицу property_dict в базе данных и содержит информацию о различных свойствах, включая идентификатор свойства, имя, даты начала и окончания, а также идентификатор сущности.
@@ -258,79 +402,62 @@ public class PropertyDict {
     @Column(name = "entity_id")
     private Long entityId;
 }
-```
+``
 
-## 4. User
+## 7. UserPet
 
 ### Описание
-Сущность User представляет пользователя в базе данных. Этот класс отображает таблицу users в базе данных и содержит информацию о пользователе, включая его идентификатор чата, имя пользователя, контактные данные, дату усыновления питомца и другие атрибуты.
+Сущность UserPet представляет связь между пользователем и животным. Этот класс отображается на таблицу user_pet в базе данных.
 
 ### Поля
 - **chatId**
-  - Идентификатор чата пользователя. Является первичным ключом.
+  - Уникальный идентификатор чата пользователя. Является первичным ключом.
 
-- **name**
-  - Имя пользователя.
+- **petId**
+  - Идентификатор животного, связанного с пользователем.
 
-- **contacts**
-  - Контактные данные пользователя.
-
-- **adoptionDate**
-  - Дата усыновления питомца.
-
-- **entityId**
-  - Идентификатор сущности, к которой относится свойство.
-
-- **shlId**
-  - Идентификатор приюта.
+- **timeStamp**
+  - Время создания или последнего обновления записи. По умолчанию устанавливается текущая дата и время.
 
 ### Код
 ```java
 package pro.sky.petpartnersbot.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import jakarta.persistence.*;
-
 import java.time.LocalDateTime;
 
 /**
- * Сущность, представляющая пользователя в базе данных.
- * Этот класс отображает таблицу "users" в базе данных и содержит информацию о пользователе,
- * включая его идентификатор чата, имя пользователя, контактные данные, дату усыновления питомца и другие атрибуты.
+ * Сущность, представляющая связь между пользователем и животным. Этот класс отображается на таблицу "user_pet" в базе данных.
  */
 @Entity
 @Data
-@Table(name = "users")
+@Table(name = "user_pet")
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class User {
+public class UserPet {
     @Id
     @Column(name = "chat_id")
     private Long chatId;
 
-    @Column(name = "user_name")
-    private String userName;
+    @Column(name = "pet_id")
+    private Long petId;
 
-    @Column(name = "contacts")
-    private String contacts;
-
-    @Column(name = "adoption_date")
-    private LocalDateTime adoptionDate;
-
-    @Column(name = "entity_id")
-    private Long entityId;
-
-    @Column(name = "shl_id")
-    private Long shlId;
+    @Column(name = "time_stamp")
+    @Builder.Default
+    private LocalDateTime timeStamp = LocalDateTime.now();
 }
 ```
 
-## 5. UserPos
+## 8. UserPos
 
 ### Описание
 Сущность UserPos представляет текущую и предыдущую позиции пользователя в базе данных. Этот класс отображает таблицу user_pos в базе данных и содержит информацию о текущей и предыдущей позициях пользователя, а также его идентификатор чата.
