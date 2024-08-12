@@ -46,7 +46,7 @@ public interface AnimalShelterPropsRepository extends JpaRepository<AnimalShelte
 }
 ```
 
-## 3. MessageRepository
+## 2. MessageRepository
 
 ### Описание
 MessageRepository — это интерфейс репозитория, предназначенный для работы с сущностью Message. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) без необходимости их явного определения.
@@ -292,7 +292,7 @@ public interface PhotoRepository extends JpaRepository<Photo, Long> {
 }
 ```
 
-## 4. PropertyDictRepository
+## 6. PropertyDictRepository
 
 ### Описание
 PropertyDictRepository — это интерфейс репозитория, предназначенный для работы с сущностью PropertyDict. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) и определять собственные запросы с помощью аннотаций.
@@ -389,6 +389,60 @@ public interface PropertyDictRepository extends JpaRepository<PropertyDict, Long
             "and asp.date_from <= CURRENT_TIMESTAMP " +
             "and COALESCE(asp.date_to, CURRENT_DATE + 1) > CURRENT_TIMESTAMP)", nativeQuery = true)
     List<PropertyDict> getChatIdFilled(Long entity_id, Long chat_id);
+}
+```
+
+## 7. UserPetRepository
+
+### Описание
+UserPetRepository — это интерфейс репозитория, предназначенный для работы с сущностью UserPet. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) и определять собственные запросы с помощью аннотаций.
+
+### Основные функции
+- **Наследование методов CRUD**: Благодаря расширению JpaRepository, репозиторий автоматически предоставляет множество методов для работы с сущностями, таких как save(), findById(), delete(), и другие.
+  
+- **Пользовательский запрос**: Репозиторий содержит несколько пользовательских методов для выполнения специфических запросов к базе данных.
+
+### Поля и методы
+- **Метод findByChatId**
+  - **Описание**: Находит информацию о питомце пользователя по идентификатору чата.
+  - **Параметры**:
+    - Long chatId: Идентификатор чата.
+  - **Возвращаемое значение**: Возвращает сущность UserPet.
+
+- **Метод findByPetId**
+  - **Описание**: Находит информацию о питомце пользователя по идентификатору питомца.
+  - **Параметры**:
+    - Long petId: Идентификатор питомца.
+  - **Возвращаемое значение**:Возвращает сущность UserPet.
+
+### Код
+```java
+package pro.sky.petpartnersbot.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import pro.sky.petpartnersbot.entity.UserPet;
+
+/**
+ * Репозиторий для работы с сущностями UserPet.
+ * Предоставляет методы для поиска и управления данными о питомцах пользователей.
+ */
+public interface UserPetRepository extends JpaRepository<UserPet, Long> {
+
+    /**
+     * Находит информацию о питомце пользователя по идентификатору чата.
+     *
+     * @param chatId идентификатор чата
+     * @return сущность UserPet
+     */
+    UserPet findByChatId(Long chatId);
+
+    /**
+     * Находит информацию о питомце пользователя по идентификатору питомца.
+     *
+     * @param petId идентификатор питомца
+     * @return сущность UserPet
+     */
+    UserPet findByPetId(Long petId);
 }
 ```
 
