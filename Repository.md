@@ -158,7 +158,7 @@ public interface PetRepository extends JpaRepository<Pet, Long> {
 }
 ```
 
-3. PetTypeDictRepository
+## 4. PetTypeDictRepository
 
 ### Описание
 PetTypeDictRepository — это интерфейс репозитория, предназначенный для работы с сущностью PetTypeDict. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) и определять собственные запросы с помощью аннотаций.
@@ -238,10 +238,10 @@ public interface PetTypeDictRepository extends JpaRepository<PetTypeDict, Long> 
 }
 ```
 
-3. PetTypeDictRepository
+## 5. PhotoRepository
 
 ### Описание
-PetTypeDictRepository — это интерфейс репозитория, предназначенный для работы с сущностью PetTypeDict. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) и определять собственные запросы с помощью аннотаций.
+PhotoRepository — это интерфейс репозитория, предназначенный для работы с сущностью Photo. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) и определять собственные запросы с помощью аннотаций.
 
 ### Основные функции
 - **Наследование методов CRUD**: Благодаря расширению JpaRepository, репозиторий автоматически предоставляет множество методов для работы с сущностями, таких как save(), findById(), delete(), и другие.
@@ -249,72 +249,46 @@ PetTypeDictRepository — это интерфейс репозитория, пр
 - **Пользовательские запросы**: Репозиторий содержит несколько пользовательских методов для извлечения данных о питомцах на основе различных критериев.
 
 ### Поля и методы
-- **Метод getAllActivePetTypes**
-  - **Описание**: Возвращает список всех активных типов питомцев.
-  - **Параметры**: Нет.
-  - **Возвращаемое значение**: Возвращает список сущностей PetTypeDict.
-  - **Запрос**: Используется аннотация @Query для выполнения SQL-запроса к таблице pet_type_dict с условиями по датам действия.
+- **Метод findByPetId**
+  - **Описание**: Находит фотографию по идентификатору питомца.
+  - **Параметры**: 
+    - Long petId: Идентификатор питомца.
+  - **Возвращаемое значение**: Возвращает сущность Photo.
 
-- **Метод getTypeByName**
-  - **Описание**: Возвращает тип питомца по его имени.
+- **Метод findByChatId**
+  - **Описание**: Находит фотографию по идентификатору чата.
   - **Параметры**:
-    - String name: Имя питомца.
-  - **Возвращаемое значение**: Возвращает сущность PetTypeDict.
-  - **Запрос**: Используется аннотация @Query для выполнения SQL-запроса к таблице pet_type_dict с условиями по имени и датам действия.
-
-- **Метод findByPetTypeId**
-  - **Описание**: Находит тип питомца по его идентификатору.
-  - **Параметры**:
-    - Long petTypeId: Идентификатор типа питомца.
-  - **Возвращаемое значение**: Возвращает сущность PetTypeDict.
+    - Long chatId: Идентификатор чата.
+  - **Возвращаемое значение**: Возвращает сущность Photo.
 
 ### Код
 ```java
 package pro.sky.petpartnersbot.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import pro.sky.petpartnersbot.entity.PetTypeDict;
-
-import java.util.List;
+import pro.sky.petpartnersbot.entity.Photo;
 
 /**
- * Репозиторий для работы с типами питомцев.
- * Предоставляет методы для поиска и управления данными о типах питомцев.
+ * Репозиторий для работы с фотографиями.
+ * Предоставляет методы для поиска и управления данными о фотографиях.
  */
-public interface PetTypeDictRepository extends JpaRepository<PetTypeDict, Long> {
+public interface PhotoRepository extends JpaRepository<Photo, Long> {
 
     /**
-     * Возвращает список всех активных типов питомцев.
+     * Находит фотографию по идентификатору питомца.
      *
-     * @return список сущностей PetTypeDict
+     * @param petId идентификатор питомца
+     * @return сущность Photo
      */
-    @Query(value = "select * " +
-            "from pet_type_dict ptd " +
-            "where ptd.date_from<=CURRENT_TIMESTAMP " +
-            "and COALESCE(ptd.date_to,CURRENT_DATE+1)>CURRENT_TIMESTAMP", nativeQuery = true)
-    List<PetTypeDict> getAllActivePetTypes();
+    Photo findByPetId(Long petId);
 
     /**
-     * Возвращает тип питомца по его имени.
+     * Находит фотографию по идентификатору чата.
      *
-     * @param name имя типа питомца
-     * @return сущность PetTypeDict
+     * @param chatId идентификатор чата
+     * @return сущность Photo
      */
-    @Query(value = "select * " +
-            "from pet_type_dict ptd " +
-            "where ptd.name = ?1 " +
-            "and ptd.date_from<=CURRENT_TIMESTAMP " +
-            "and COALESCE(ptd.date_to,CURRENT_DATE+1)>CURRENT_TIMESTAMP", nativeQuery = true)
-    PetTypeDict getTypeByName(String name);
-
-    /**
-     * Находит тип питомца по его идентификатору.
-     *
-     * @param petTypeId идентификатор типа питомца
-     * @return сущность PetTypeDict
-     */
-    PetTypeDict findByPetTypeId(Long petTypeId);
+    Photo findByChatId(Long chatId);
 }
 ```
 
