@@ -46,29 +46,6 @@ public interface AnimalShelterPropsRepository extends JpaRepository<AnimalShelte
 }
 ```
 
-## 2. AnimalShelterRepository
-
-### Описание
-AnimalShelterRepository — это интерфейс репозитория, предназначенный для работы с сущностью AnimalShelter. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) без необходимости их явного определения.
-
-### Основные функции
-- **Наследование методов CRUD**: Благодаря расширению JpaRepository, репозиторий автоматически предоставляет множество методов для работы с сущностями, таких как save(), findById(), delete(), и другие.
-
-
-### Код
-```java
-package pro.sky.petpartnersbot.repository;
-
-import org.springframework.data.jpa.repository.JpaRepository;
-import pro.sky.petpartnersbot.entity.AnimalShelter;
-
-/**
- * Репозиторий для работы с приютами для животных.
- */
-public interface AnimalShelterRepository extends JpaRepository<AnimalShelter, String> {
-}
-```
-
 ## 3. MessageRepository
 
 ### Описание
@@ -88,6 +65,256 @@ import pro.sky.petpartnersbot.entity.Message;
  * Репозиторий для работы с сообщениями.
  */
 public interface MessageRepository extends JpaRepository<Message, String> {
+}
+```
+
+## 3. PetRepository
+
+### Описание
+PetRepository — это интерфейс репозитория, предназначенный для работы с сущностью Pet. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) и определять собственные запросы с помощью аннотаций.
+
+### Основные функции
+- **Наследование методов CRUD**: Благодаря расширению JpaRepository, репозиторий автоматически предоставляет множество методов для работы с сущностями, таких как save(), findById(), delete(), и другие.
+
+- **Пользовательские запросы**: Репозиторий содержит несколько пользовательских методов для извлечения данных о питомцах на основе различных критериев.
+
+### Поля и методы
+- **Метод getAllByChatId**
+  - **Описание**: Возвращает список питомцев по идентификатору чата, которые активны и не привязаны к пользователю.
+  - **Параметры**:
+    - Long chatId: Идентификатор чата.
+  - **Возвращаемое значение**: Возвращает список сущностей Pet.
+  - **Запрос**: Используется аннотация @Query для выполнения SQL-запроса к таблице pets с условиями по идентификатору чата и датам действия, а также проверка на наличие связи с таблицей user_pet.
+
+- **Метод getAllByChatIdWithUser**
+  - **Описание**: Возвращает список питомцев по идентификатору чата, которые активны и привязаны к пользователю.
+  - **Параметры**:
+    - Long chatId: Идентификатор чата.
+  - **Возвращаемое значение**: Возвращает список сущностей Pet.
+  - **Запрос**: Используется аннотация @Query для выполнения SQL-запроса к таблице pets с условиями по идентификатору чата и датам действия, а также проверка на наличие связи с таблицей user_pet.
+
+- **Метод findByPetId**
+  - **Описание**: Находит питомца по его идентификатору.
+  - **Параметры**:
+    - Long petId: Идентификатор питомца.
+  - **Возвращаемое значение**: Возвращает список сущностей Pet.
+  - **Запрос**: Возвращает сущность Pet.
+### Код
+```java
+package pro.sky.petpartnersbot.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import pro.sky.petpartnersbot.entity.Pet;
+
+import java.util.List;
+
+/**
+ * Репозиторий для работы с сущностями Pet.
+ * Предоставляет методы для поиска и управления данными о питомцах.
+ */
+public interface PetRepository extends JpaRepository<Pet, Long> {
+
+    /**
+     * Возвращает список питомцев по идентификатору чата, которые активны и не привязаны к пользователю.
+     *
+     * @param chatId идентификатор чата
+     * @return список сущностей Pet
+     */
+    @Query(value = "SELECT p.pet_id, " +
+            "trim(COALESCE(p.name||' ','')||'('||p.pet_id||')') NAME, " +
+            "age, pet_type_id, chat_id, date_from, date_to, entity_id " +
+            "from pets p " +
+            "where p.chat_id = ?1 " +
+            "and p.date_from<=CURRENT_TIMESTAMP " +
+            "and COALESCE(p.date_to,CURRENT_DATE+1)>CURRENT_TIMESTAMP " +
+            "and not exists (select 1 from user_pet usp where usp.pet_id=p.pet_id)", nativeQuery = true)
+    List<Pet> getAllByChatId(Long chatId);
+
+    /**
+     * Возвращает список питомцев по идентификатору чата, которые активны и привязаны к пользователю.
+     *
+     * @param chatId идентификатор чата
+     * @return список сущностей Pet
+     */
+    @Query(value = "SELECT p.pet_id, " +
+            "trim(COALESCE(p.name||' ','')||'('||p.pet_id||')')||' '||" +
+            "(select u.user_name from users u,user_pet usp where u.chat_id = usp.chat_id and usp.pet_id = p.pet_id) NAME, " +
+            "age, pet_type_id, chat_id, date_from, date_to, entity_id " +
+            "from pets p " +
+            "where p.chat_id = ?1 " +
+            "and p.date_from<=CURRENT_TIMESTAMP " +
+            "and COALESCE(p.date_to,CURRENT_DATE+1)>CURRENT_TIMESTAMP " +
+            "and exists (select 1 from user_pet usp where usp.pet_id=p.pet_id)", nativeQuery = true)
+    List<Pet> getAllByChatIdWithUser(Long chatId);
+
+    /**
+     * Находит питомца по его идентификатору.
+     *
+     * @param petId идентификатор питомца
+     * @return сущность Pet
+     */
+    Pet findByPetId(Long petId);
+}
+```
+
+3. PetTypeDictRepository
+
+### Описание
+PetTypeDictRepository — это интерфейс репозитория, предназначенный для работы с сущностью PetTypeDict. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) и определять собственные запросы с помощью аннотаций.
+
+### Основные функции
+- **Наследование методов CRUD**: Благодаря расширению JpaRepository, репозиторий автоматически предоставляет множество методов для работы с сущностями, таких как save(), findById(), delete(), и другие.
+
+- **Пользовательские запросы**: Репозиторий содержит несколько пользовательских методов для извлечения данных о питомцах на основе различных критериев.
+
+### Поля и методы
+- **Метод getAllActivePetTypes**
+  - **Описание**: Возвращает список всех активных типов питомцев.
+  - **Параметры**: Нет.
+  - **Возвращаемое значение**: Возвращает список сущностей PetTypeDict.
+  - **Запрос**: Используется аннотация @Query для выполнения SQL-запроса к таблице pet_type_dict с условиями по датам действия.
+
+- **Метод getTypeByName**
+  - **Описание**: Возвращает тип питомца по его имени.
+  - **Параметры**:
+    - String name: Имя питомца.
+  - **Возвращаемое значение**: Возвращает сущность PetTypeDict.
+  - **Запрос**: Используется аннотация @Query для выполнения SQL-запроса к таблице pet_type_dict с условиями по имени и датам действия.
+
+- **Метод findByPetTypeId**
+  - **Описание**: Находит тип питомца по его идентификатору.
+  - **Параметры**:
+    - Long petTypeId: Идентификатор типа питомца.
+  - **Возвращаемое значение**: Возвращает сущность PetTypeDict.
+
+### Код
+```java
+package pro.sky.petpartnersbot.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import pro.sky.petpartnersbot.entity.PetTypeDict;
+
+import java.util.List;
+
+/**
+ * Репозиторий для работы с типами питомцев.
+ * Предоставляет методы для поиска и управления данными о типах питомцев.
+ */
+public interface PetTypeDictRepository extends JpaRepository<PetTypeDict, Long> {
+
+    /**
+     * Возвращает список всех активных типов питомцев.
+     *
+     * @return список сущностей PetTypeDict
+     */
+    @Query(value = "select * " +
+            "from pet_type_dict ptd " +
+            "where ptd.date_from<=CURRENT_TIMESTAMP " +
+            "and COALESCE(ptd.date_to,CURRENT_DATE+1)>CURRENT_TIMESTAMP", nativeQuery = true)
+    List<PetTypeDict> getAllActivePetTypes();
+
+    /**
+     * Возвращает тип питомца по его имени.
+     *
+     * @param name имя типа питомца
+     * @return сущность PetTypeDict
+     */
+    @Query(value = "select * " +
+            "from pet_type_dict ptd " +
+            "where ptd.name = ?1 " +
+            "and ptd.date_from<=CURRENT_TIMESTAMP " +
+            "and COALESCE(ptd.date_to,CURRENT_DATE+1)>CURRENT_TIMESTAMP", nativeQuery = true)
+    PetTypeDict getTypeByName(String name);
+
+    /**
+     * Находит тип питомца по его идентификатору.
+     *
+     * @param petTypeId идентификатор типа питомца
+     * @return сущность PetTypeDict
+     */
+    PetTypeDict findByPetTypeId(Long petTypeId);
+}
+```
+
+3. PetTypeDictRepository
+
+### Описание
+PetTypeDictRepository — это интерфейс репозитория, предназначенный для работы с сущностью PetTypeDict. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) и определять собственные запросы с помощью аннотаций.
+
+### Основные функции
+- **Наследование методов CRUD**: Благодаря расширению JpaRepository, репозиторий автоматически предоставляет множество методов для работы с сущностями, таких как save(), findById(), delete(), и другие.
+
+- **Пользовательские запросы**: Репозиторий содержит несколько пользовательских методов для извлечения данных о питомцах на основе различных критериев.
+
+### Поля и методы
+- **Метод getAllActivePetTypes**
+  - **Описание**: Возвращает список всех активных типов питомцев.
+  - **Параметры**: Нет.
+  - **Возвращаемое значение**: Возвращает список сущностей PetTypeDict.
+  - **Запрос**: Используется аннотация @Query для выполнения SQL-запроса к таблице pet_type_dict с условиями по датам действия.
+
+- **Метод getTypeByName**
+  - **Описание**: Возвращает тип питомца по его имени.
+  - **Параметры**:
+    - String name: Имя питомца.
+  - **Возвращаемое значение**: Возвращает сущность PetTypeDict.
+  - **Запрос**: Используется аннотация @Query для выполнения SQL-запроса к таблице pet_type_dict с условиями по имени и датам действия.
+
+- **Метод findByPetTypeId**
+  - **Описание**: Находит тип питомца по его идентификатору.
+  - **Параметры**:
+    - Long petTypeId: Идентификатор типа питомца.
+  - **Возвращаемое значение**: Возвращает сущность PetTypeDict.
+
+### Код
+```java
+package pro.sky.petpartnersbot.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import pro.sky.petpartnersbot.entity.PetTypeDict;
+
+import java.util.List;
+
+/**
+ * Репозиторий для работы с типами питомцев.
+ * Предоставляет методы для поиска и управления данными о типах питомцев.
+ */
+public interface PetTypeDictRepository extends JpaRepository<PetTypeDict, Long> {
+
+    /**
+     * Возвращает список всех активных типов питомцев.
+     *
+     * @return список сущностей PetTypeDict
+     */
+    @Query(value = "select * " +
+            "from pet_type_dict ptd " +
+            "where ptd.date_from<=CURRENT_TIMESTAMP " +
+            "and COALESCE(ptd.date_to,CURRENT_DATE+1)>CURRENT_TIMESTAMP", nativeQuery = true)
+    List<PetTypeDict> getAllActivePetTypes();
+
+    /**
+     * Возвращает тип питомца по его имени.
+     *
+     * @param name имя типа питомца
+     * @return сущность PetTypeDict
+     */
+    @Query(value = "select * " +
+            "from pet_type_dict ptd " +
+            "where ptd.name = ?1 " +
+            "and ptd.date_from<=CURRENT_TIMESTAMP " +
+            "and COALESCE(ptd.date_to,CURRENT_DATE+1)>CURRENT_TIMESTAMP", nativeQuery = true)
+    PetTypeDict getTypeByName(String name);
+
+    /**
+     * Находит тип питомца по его идентификатору.
+     *
+     * @param petTypeId идентификатор типа питомца
+     * @return сущность PetTypeDict
+     */
+    PetTypeDict findByPetTypeId(Long petTypeId);
 }
 ```
 
