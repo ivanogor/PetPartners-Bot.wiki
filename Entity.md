@@ -1,58 +1,6 @@
 В этом разделе описываются сущности, используемые в проекте PetPartnersBot\. Каждая сущность представляет собой таблицу в базе данных и содержит соответствующие поля и аннотации для работы с JPA \(Java Persistence API\)\.
 
-## 1. AnimalShelter
-
-### Описание
-Сущность `AnimalShelter` представляет приют для животных\. Этот класс отображается на таблицу `animal_shelters` в базе данных\.
-
-### Поля
-- **shelterId** 
-  - Уникальный идентификатор приюта. Является первичным ключом.
-  
-- **name**
-  - Название приюта.
-  
-- **timeStamp**
-  - Время создания или последнего обновления записи.
-
-### Код
-```java
-package pro.sky.petpartnersbot.entity;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
-import java.time.LocalDateTime;
-
-/**
- * Сущность, представляющая приют для животных. Этот класс отображается на таблицу "animal_shelters" в базе данных.
- */
-@Entity
-@Data
-@Table(name = "animal_shelters")
-@AllArgsConstructor
-@NoArgsConstructor
-@Builder
-public class AnimalShelter {
-    @Id
-    @Column(name = "shelter_id")
-    private Long shelterId;
-
-    @Column(name = "name")
-    private String name;
-
-    @Column(name = "time_stamp")
-    private LocalDateTime timeStamp;
-}
-```
-
-## 2. AnimalShelterProps
+## 1. AnimalShelterProps
 
 ### Описание
 Сущность `AnimalShelterProps` представляет свойства приютов для животных\. Этот класс отображается на таблицу `animal_shelters_props` в базе данных\.
@@ -122,7 +70,7 @@ public class AnimalShelterProps {
 }
 ```
 
-## 3. Message
+## 2. Message
 
 ### Описание
 Сущность `Message` представляет сообщение в базе данных. Этот класс отображает таблицу `messages` в базе данных и содержит информацию о тексте и типе сообщения.
@@ -162,6 +110,87 @@ public class Message {
 
     @Column(name = "text")
     private String text;
+}
+```
+
+## 3. Pet
+
+### Описание
+Сущность Pet представляет животное, находящееся в приюте. Этот класс отображается на таблицу pets в базе данных.
+
+### Поля
+- **petId**
+  - Уникальный идентификатор животного. Является первичным ключом и генерируется автоматически.
+
+- **name**
+  - Имя животного.
+
+- **age**
+  - Возраст животного.
+
+- **petTypeId**
+  - Идентификатор типа животного.
+
+- **chatId**
+  - Идентификатор чата, связанного с животным.
+
+- **dateFrom**
+  - Дата и время начала пребывания животного в приюте. По умолчанию устанавливается текущая дата и время.
+
+- **dateTo**
+  - Дата и время окончания пребывания животного в приюте.
+
+- **text**
+  - Дата и время начала пребывания животного в приюте. По умолчанию устанавливается текущая дата и время.
+
+- **entityId**
+  - Идентификатор сущности, связанной с животным.
+### Код
+```java
+package pro.sky.petpartnersbot.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Data
+@Table(name = "pets")
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class Pet {
+    @Id
+    @SequenceGenerator(name = "pets_seq", sequenceName = "pets_seq", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "pets_seq")
+    @Column(name = "pet_id")
+    private Long petId;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "age")
+    private String age;
+
+    @Column(name = "pet_type_id")
+    private Long petTypeId;
+
+    @Column(name = "chat_id")
+    private Long chatId;
+
+    @Column(name = "date_from")
+    @Builder.Default
+    private LocalDateTime dateFrom = LocalDateTime.now();
+
+    @Column(name = "date_to")
+    private LocalDateTime dateTo;
+
+    @Column(name = "entity_id")
+    private Long entityId;
 }
 ```
 
