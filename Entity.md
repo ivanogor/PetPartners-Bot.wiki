@@ -402,7 +402,7 @@ public class PropertyDict {
     @Column(name = "entity_id")
     private Long entityId;
 }
-``
+```
 
 ## 7. UserPet
 
