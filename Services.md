@@ -1848,7 +1848,96 @@ public class PropertyDictServiceImpl implements PropertyDictService {
 }
 ```
 
-# 5. UserPosServiceImpl
+# 7. UserPetServiceImpl
+
+## Описание
+Этот сервисный класс отвечает за работу с сущностями UserPet. Он предоставляет методы для сохранения, удаления, а также для поиска сущностей UserPet по идентификатору чата или питомца.
+
+## Аннотация
+
+- **Аннотация @Service**: Указывает, что данный класс является сервисом в слое бизнес-логики приложения.
+- **Аннотация @RequiredArgsConstructor**: Генерирует конструктор с аргументами для всех финальных полей класса, что позволяет использовать внедрение зависимостей.
+
+## Зависимости
+
+- **Logger**: Используется для логирования действий в классе.
+- **UserPetRepository**: Репозиторий, который обеспечивает взаимодействие с базой данных для объектов типа UserPet.
+
+## Методы
+
+### 1. saveUserPet
+
+- **Описание**: Сохраняет сущность UserPet в базу данных.
+- **Параметры**: 
+  - UserPet userPet: Сущность, которую нужно сохранить.
+- **Возвращаемое значение**: Метод не возвращает значение (void).
+
+### 2. deleteUserPet
+
+- **Описание**: Удаляет сущность UserPet из базы данных.
+- **Параметры**:
+  - UserPet userPet: Сущность, которую нужно удалить.
+- **Возвращаемое значение**: Метод не возвращает значение (void).
+
+### 3. getUserPet
+
+- **Описание**: Находит сущность UserPet по заданному идентификатору чата.
+- **Параметры**:
+  - Long chatId: Идентификатор чата.
+- **Возвращаемое значение**: Возвращает объект UserPet, соответствующий заданному идентификатору чата.
+
+### 4. getUserPetByPetId
+
+- **Описание**: Находит сущность UserPet по заданному идентификатору питомца.
+- **Параметры**:
+  - Long petId: Идентификатор питомца.
+- **Возвращаемое значение**: Возвращает объект UserPet, соответствующий заданному идентификатору питомца.
+
+## Код
+```java
+package pro.sky.petpartnersbot.service.impl;
+
+import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import pro.sky.petpartnersbot.entity.UserPet;
+import pro.sky.petpartnersbot.repository.UserPetRepository;
+import pro.sky.petpartnersbot.service.UserPetService;
+
+/**
+ * Сервис для работы с сущностями UserPet.
+ */
+@Service
+@RequiredArgsConstructor
+public class UserPetServiceImpl implements UserPetService {
+    private final Logger logger = LoggerFactory.getLogger(UserPetService.class);
+    private final UserPetRepository repository;
+
+    public void saveUserPet(UserPet userPet){
+        logger.info("Was invoked saveUserPet method");
+        repository.save(userPet);
+    }
+
+    public void deleteUserPet(UserPet userPet){
+        logger.info("Was invoked deleteUserPet method");
+        repository.delete(userPet);
+    }
+
+    public UserPet getUserPet(Long chatId){
+        logger.info("Was invoked getUserPet method");
+        return repository.findByChatId(chatId);
+    }
+
+    public UserPet getUserPetByPetId(Long petId){
+        logger.info("Was invoked getUserPetByPetId method");
+        return repository.findByPetId(petId);
+    }
+
+}
+```
+
+# 8. UserPosServiceImpl
 
 ## Описание
 Этот сервисный класс отвечает за работу со свойствами словаря. Он предоставляет методы для поиска свойств словаря по различным критериям.
@@ -1930,7 +2019,7 @@ public class UserPosServiceImpl implements UserPosService {
 }
 ```
 
-# 6. UserServiceImpl
+# 9. UserServiceImpl
 
 ## Описание
 Этот сервисный класс отвечает за работу с пользователями. Он предоставляет методы для поиска, создания, удаления и других операций с пользователями.
