@@ -5,7 +5,7 @@ Wiki в разработке
 ## Основные разделы Wiki
 - [Установка и настройка](Установка-и-настройка)
 - [Entity](Entity)
-- [Конфигурация](Конфигурация)
+- [Configuration](Configuration)
 - [Listener](Listener)
 - [Repository](Repository)
 - [Services](Services)
