@@ -446,7 +446,7 @@ public interface UserPetRepository extends JpaRepository<UserPet, Long> {
 }
 ```
 
-## 5. UserPosRepository
+## 8. UserPosRepository
 
 ### Описание
 UserPosRepository — это интерфейс репозитория, предназначенный для работы с сущностью UserPos. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) и определять собственные запросы с помощью методов на основе имен.
@@ -485,7 +485,7 @@ public interface UserPosRepository extends JpaRepository<UserPos, Long> {
 }
 ```
 
-## 6. UsersRepository
+## 9. UsersRepository
 
 ### Описание
 UsersRepository — это интерфейс репозитория, предназначенный для работы с сущностью User. Он наследует от JpaRepository, что позволяет использовать стандартные методы для выполнения операций CRUD (создание, чтение, обновление, удаление) и определять собственные запросы с помощью методов на основе имен и аннотаций.
